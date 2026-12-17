@@ -131,3 +131,33 @@ document.addEventListener('keydown', e => {
     if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1);
   });
 })();
+
+// Contact: mailto often opens a broken mail chooser, so copy the address and offer ways to write.
+(function () {
+  const email = 'contact@sabateams.com';
+  const toast = document.createElement('div');
+  toast.className = 'mail-toast';
+  toast.setAttribute('role', 'status');
+  toast.innerHTML = '<p><b>' + email + '</b> <span class="mt-note"></span></p>' +
+    '<div><a href="https://mail.google.com/mail/?view=cm&fs=1&to=' + email + '" target="_blank" rel="noopener">Write in Gmail</a>' +
+    '<a href="mailto:' + email + '">Mail app</a>' +
+    '<button type="button" aria-label="Close">×</button></div>';
+  document.body.append(toast);
+  const note = toast.querySelector('.mt-note');
+  let timer;
+  const hide = () => toast.classList.remove('show');
+  toast.querySelector('button').onclick = hide;
+  toast.querySelectorAll('a').forEach(a => a.addEventListener('click', hide));
+  document.querySelectorAll('a[href^="mailto:"]').forEach(link => {
+    if (toast.contains(link)) return;
+    link.addEventListener('click', async e => {
+      e.preventDefault();
+      let copied = false;
+      try { await navigator.clipboard.writeText(email); copied = true; } catch (_) {}
+      note.textContent = copied ? 'copied to clipboard' : '';
+      toast.classList.add('show');
+      clearTimeout(timer);
+      timer = setTimeout(hide, 8000);
+    });
+  });
+})();

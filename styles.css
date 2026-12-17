@@ -141,3 +141,12 @@ h1,h2{font-size:min(19vw,105px);margin:12px 0 18px}
   #otheryx:before{background:linear-gradient(#090618 7%,transparent 19%,transparent 36%,#090618 63%)}
 }
 
+.mail-toast{position:fixed;left:50%;top:84px;z-index:50;transform:translate(-50%,-12px);opacity:0;pointer-events:none;transition:.25s;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;max-width:calc(100vw - 24px);padding:12px 14px 12px 20px;border-radius:24px;background:#0c091bd9;border:1px solid #ffffff61;backdrop-filter:blur(14px);color:white;font-size:15px}
+.mail-toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.mail-toast p{margin:0}.mail-toast .mt-note{opacity:.7}
+.mail-toast div{display:flex;align-items:center;gap:8px}
+.mail-toast a{border-radius:32px;padding:7px 14px;border:1px solid #ffffff61;color:inherit;text-decoration:none;font-size:14px}
+.mail-toast a:first-child{background:white;color:#110822}
+.mail-toast a:hover{background:white;color:#110822}
+.mail-toast button{background:none;border:0;color:inherit;font-size:22px;line-height:1;padding:0 6px;cursor:pointer;opacity:.7}
+@media(prefers-reduced-motion:reduce){.mail-toast{transition:none}}
